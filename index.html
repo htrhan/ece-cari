@@ -63,7 +63,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 /* Ay ve para birimi */
 .bar2{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .month{flex:1;display:flex;align-items:center;justify-content:space-between;height:44px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);padding:0 4px}
-.month h1{margin:0;font-size:16px;font-weight:700;flex:1;text-align:center;cursor:pointer;line-height:36px;white-space:nowrap}
+.month h1{margin:0;font-size:15px;font-weight:700;flex:1;min-width:0;text-align:center;cursor:pointer;line-height:36px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .month h1:after{content:" \25BE";color:var(--mute);font-size:12px}
 .back{display:block;margin:12px auto 0;padding:9px 16px;border-radius:999px;background:var(--card);box-shadow:var(--shadow);font-size:14px;font-weight:700;color:var(--brand)}
 .calhead{display:flex;align-items:center;justify-content:space-between}
@@ -80,8 +80,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 .cal button.sel i{background:#fff!important}
 .month button{width:36px;height:36px;border-radius:50%;font-size:20px;line-height:1;color:var(--brand)}
 .month button:active{background:var(--soft)}
-.cur{display:inline-grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:999px;padding:4px;gap:2px;box-shadow:var(--shadow)}
-.cur button{min-width:40px;height:36px;padding:0 12px;border-radius:999px;font-size:15px;font-weight:800;color:var(--mute)}
+.cur{display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card);border-radius:999px;padding:4px;gap:2px;box-shadow:var(--shadow)}
+.cur button{min-width:34px;height:36px;padding:0 8px;border-radius:999px;font-size:15px;font-weight:800;color:var(--mute)}
 .cur button.on{background:var(--brand);color:var(--brand-ink)}
 .cur.flat{background:var(--soft);box-shadow:none}
 .cur.flat button{height:32px;font-size:13px}
@@ -274,7 +274,7 @@ label.f input:focus{border-color:var(--brand)}
       <h1 id="monthName"></h1>
       <button id="next" aria-label="Sonraki ay">›</button>
     </div>
-    <div class="cur" id="cur" aria-label="Para birimi"><button data-p="TRY" aria-label="Türk lirası">₺</button><button data-p="USD" aria-label="Dolar">$</button></div>
+    <div class="cur" id="cur" aria-label="Para birimi"><button data-p="TRY" aria-label="Türk lirası">₺</button><button data-p="USD" aria-label="Dolar">$</button><button data-p="PHP" aria-label="Filipin pezosu">₱</button></div>
   </div>
 
   <section id="v-defter"></section>
@@ -314,7 +314,7 @@ label.f input:focus{border-color:var(--brand)}
       <button class="icon" id="fCancel" aria-label="Vazgeç" style="box-shadow:none;background:var(--soft);width:44px;height:44px"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="amtrow">
-      <div class="cur flat" id="fCur" aria-label="Para birimi"><button data-p="TRY" aria-label="Türk lirası">₺</button><button data-p="USD" aria-label="Dolar">$</button></div>
+      <div class="cur flat" id="fCur" aria-label="Para birimi"><button data-p="TRY" aria-label="Türk lirası">₺</button><button data-p="USD" aria-label="Dolar">$</button><button data-p="PHP" aria-label="Filipin pezosu">₱</button></div>
       <div class="amt-d num" id="fAmt" aria-label="Tutar" aria-live="polite"></div>
     </div>
     <div class="defs flat" id="fDef" aria-label="Kasa defteri"></div>
@@ -359,7 +359,7 @@ var COL={'out|Market':'#d4a437','out|Yemek':'#a8382b','out|Ulaşım':'#c0703a','
 function col(t,c){return COL[t+'|'+c]||'#a39686'}
 var MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
 var DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
-var SYM={TRY:'₺',USD:'$'}, CURNAME={TRY:'Türk lirası',USD:'Dolar'};
+var SYM={TRY:'₺',USD:'$',PHP:'₱'}, CURNAME={TRY:'Türk lirası',USD:'Dolar',PHP:'Pezo'}, CURLOW={TRY:'',USD:'dolar ',PHP:'pezo '};
 var $=function(id){return document.getElementById(id)};
 
 var items=load();
@@ -409,7 +409,9 @@ function parseAmt(s){
 function monthLabel(m){return MONTHS[+m.slice(5)-1]+' '+m.slice(0,4)}
 function shift(m,n){var y=+m.slice(0,4),mo=+m.slice(5)-1+n;y+=Math.floor(mo/12);mo=((mo%12)+12)%12;return y+'-'+pad(mo+1)}
 function sums(list){var i=0,o=0;list.forEach(function(x){if(x.t==='in')i+=x.a;else o+=x.a});return {i:i,o:o,n:i-o}}
-function pOf(x){return x.p==='USD'?'USD':'TRY'}
+function pOf(x){return x.p==='USD'||x.p==='PHP'?x.p:'TRY'}
+function kurOf(p){return !kur?0:p==='USD'?kur.r:p==='PHP'?(kur.php||0):0}
+function k4(v){return v.toLocaleString('tr-TR',{minimumFractionDigits:v<10?4:2,maximumFractionDigits:v<10?4:2})}
 function mine(){var k=kd();return items.filter(function(x){return pOf(x)===cur&&kOf(x)===k})}
 function ofMonth(m){return mine().filter(function(x){return x.d.slice(0,7)===m})}
 function carry(m){return sums(mine().filter(function(x){return x.d<m+'-01'})).n}
@@ -426,28 +428,32 @@ function kurWhen(){
 function renderKur(){
   var b=$('rate'), old=kur&&Date.now()-kur.t>36e5*12;
   b.className='rate'+(!kur?' none':old?' old':'');
-  $('rateTxt').innerHTML=kur?'1 $ = '+kurTxt()+' ₺':'Kur alınamadı';
+  $('rateTxt').innerHTML=!kur?'Kur alınamadı':cur==='PHP'&&kur.php?'1 ₱ = '+k4(kur.php)+' ₺':'1 $ = '+kurTxt()+' ₺';
 }
 function getJson(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function fetchKur(manual){
-  getJson('https://finans.truncgil.com/v4/today.json').then(function(j){return +j.USD.Selling})
-  .catch(function(){return getJson('https://open.er-api.com/v6/latest/USD').then(function(j){return +j.rates.TRY})})
+  var er=getJson('https://open.er-api.com/v6/latest/USD').catch(function(){return null});
+  getJson('https://finans.truncgil.com/v4/today.json').then(function(j){var r=+j.USD.Selling;if(!(r>0))throw 0;return r})
+  .catch(function(){return er.then(function(j){return +j.rates.TRY})})
   .then(function(r){
     if(!(r>0)) throw 0;
-    kur={r:r,t:Date.now()};
+    return er.then(function(j){var x=j&&j.rates?+j.rates.TRY/+j.rates.PHP:0;return {r:r,php:x>0?x:(kur&&kur.php)||0}});
+  }).then(function(o){
+    var r=o.r;
+    kur={r:r,php:o.php,t:Date.now()};
     try{localStorage.setItem(RKEY,JSON.stringify(kur))}catch(e){}
     render(); if(manual) toast('Kur güncellendi: '+kurTxt()+' ₺');
   }).catch(function(){renderKur(); if(manual) toast('Kur alınamadı, internet yok olabilir')});
 }
-function kurIfStale(){if(!kur||Date.now()-kur.t>18e5) fetchKur(false)}
+function kurIfStale(){if(!kur||!kur.php||Date.now()-kur.t>18e5) fetchKur(false)}
 
 /* ---------- Defter ---------- */
 function renderDefter(){
   var dm=inDay(), all=ofMonth(ym), list=dm?all.filter(function(x){return x.d===day}):all;
   var s=sums(list), dv=carry(ym), kasa=dv+sums(all).n, big=dm?s.n:kasa;
   var dd0=dm?new Date(day+'T12:00:00'):null;
-  var eq=cur==='USD'&&kur?'≈ '+tl(Math.round(big*kur.r),'TRY')+' (bugünkü kurla)':'';
-  var h='<div class="hero"><div class="lbl">'+(dm?(+day.slice(8))+' '+MONTHS[dd0.getMonth()]+', '+DAYS[dd0.getDay()]+' · günün farkı':esc(kAd(kd()))+' · ay sonu '+(cur==='USD'?'dolar ':'')+'kasası')+'</div>'+
+  var eq=kurOf(cur)?'≈ '+tl(Math.round(big*kurOf(cur)),'TRY')+' (bugünkü kurla)':'';
+  var h='<div class="hero"><div class="lbl">'+(dm?(+day.slice(8))+' '+MONTHS[dd0.getMonth()]+', '+DAYS[dd0.getDay()]+' · günün farkı':esc(kAd(kd()))+' · ay sonu '+CURLOW[cur]+'kasası')+'</div>'+
     '<div class="big num">'+(dm&&big>0?'+':'')+tl(big)+'</div><div class="eq num">'+eq+'</div>'+
     '<div class="duo"><div class="glass"><div style="min-width:0"><span>↓ Gelir</span><b class="num">'+tl(s.i)+'</b></div></div>'+
     '<div class="glass"><div style="min-width:0"><span>↑ Gider</span><b class="num">'+tl(s.o)+'</b></div></div></div>'+
@@ -573,7 +579,7 @@ function csv(){
   var L=['ECE CARİ;'+q(kAd(kd())+' defteri')+';'+monthLabel(ym)+';'+CURNAME[cur]+' kasası','','Tarih;Tür;Kategori;Açıklama;Gelir;Gider'];
   list.forEach(function(x){L.push([x.d.slice(8)+'.'+x.d.slice(5,7)+'.'+x.d.slice(0,4),x.t==='in'?'Gelir':'Gider',q(x.c),q(x.n||''),x.t==='in'?plain(x.a):'',x.t==='out'?plain(x.a):''].join(';'))});
   L.push('','Toplam;;;;'+plain(s.i)+';'+plain(s.o),'Devreden;;;;'+plain(dv)+';','Ay sonu kasa;;;;'+plain(dv+s.n)+';');
-  giveFile('ece-cari-'+ym+(cur==='USD'?'-dolar':'')+'.csv','\ufeff'+L.join('\r\n'),'text/csv');
+  giveFile('ece-cari-'+ym+(cur==='USD'?'-dolar':cur==='PHP'?'-pezo':'')+'.csv','\ufeff'+L.join('\r\n'),'text/csv');
 }
 
 /* ---------- Ayarlar ---------- */
@@ -583,9 +589,9 @@ function renderAyar(){
     return '<div class="drow"><div><b>'+esc(x.ad)+'</b><small>'+n+' kayıt</small></div><button data-dr="'+esc(x.id)+'">Adını değiştir</button>'+(defs.list.length>1?'<button data-dx="'+esc(x.id)+'" style="color:var(--out)">Sil</button>':'')+'</div>'}).join('');
   $('v-ayar').innerHTML='<h2 style="margin-top:6px">Kasa defterleri</h2><div class="card">'+dh+
     '<div class="btns"><button class="btn ghost" id="bDef">Yeni defter ekle</button></div></div>'+
-    '<h2>Dolar kuru</h2><div class="card">'+
+    '<h2>Kurlar</h2><div class="card">'+
     '<div style="font-size:24px;font-weight:800" class="num">'+(kur?'1 $ = '+kurTxt()+' ₺':'Kur henüz alınamadı')+'</div>'+
-    '<div class="note" style="margin:4px 0 0">'+(kur?'Son güncelleme: '+kurWhen()+'. ':'')+'Serbest piyasa satış kuru internetten alınır; banka ve döviz bürosu kurları biraz farklı olabilir.</div>'+
+    (kur&&kur.php?'<div style="font-weight:700;margin-top:2px" class="num">1 ₱ = '+k4(kur.php)+' ₺</div>':'')+'<div class="note" style="margin:4px 0 0">'+(kur?'Son güncelleme: '+kurWhen()+'. ':'')+'Dolar serbest piyasa satış kurudur, pezo uluslararası ortalama kurdan hesaplanır; banka ve döviz bürosu kurları biraz farklı olabilir.</div>'+
     '<div class="btns"><button class="btn ghost" id="bKur">Kuru yenile</button></div></div>'+
     '<h2>Giriş şifresi</h2><div class="card">'+
     '<div>'+(hasPin?'Şifre açık. Uygulama her açılışta şifre sorar.':'Şifre kapalı. İsterseniz açılışta sorulacak bir şifre koyabilirsiniz.')+'</div>'+
@@ -718,12 +724,12 @@ function sayiOku(tk,i){
   return {v:tot+c,e:i};
 }
 function sesCoz(txt){
-  var s=String(txt).toLocaleLowerCase('tr').replace(/₺/g,' tl ').replace(/\$/g,' dolar ').replace(/(\d)(tl|lira|dolar|bin)/g,'$1 $2');
+  var s=String(txt).toLocaleLowerCase('tr').replace(/₺/g,' tl ').replace(/\$/g,' dolar ').replace(/₱/g,' pezo ').replace(/(\d)(tl|lira|dolar|pezo|peso|bin)/g,'$1 $2');
   var tk=s.split(/\s+/).map(function(w){return w.replace(/^[^0-9a-zçğıöşü]+|[^0-9a-zçğıöşü]+$/g,'')}).filter(Boolean);
-  var r={t:'out',p:'TRY',a:0,c:'Diğer',n:'',d:null}, used={}, runs=[], i, best=null, tSet=false;
+  var r={t:'out',p:cur,a:0,c:'Diğer',n:'',d:null}, used={}, runs=[], i, best=null, tSet=false;
   for(i=0;i<tk.length;i++) if(sayiMi(tk[i])){
     var q=sayiOku(tk,i), run={s:i,e:q.e,v:q.v,cur:false};
-    if(/^(tl|lira|liralık|dolar|dolarlık|usd)$/.test(tk[run.e]||'')){
+    if(/^(tl|lira|liralık|dolar|dolarlık|usd|pezo|peso|pezoluk|php)$/.test(tk[run.e]||'')){
       run.cur=true;run.e++;
       if(sayiMi(tk[run.e]||'')){var k2=sayiOku(tk,run.e);if(/^(kuruş|sent)$/.test(tk[k2.e]||'')){run.v+=k2.v/100;run.e=k2.e+1}}
     }
@@ -733,7 +739,8 @@ function sesCoz(txt){
   if(best&&best.v>0){r.a=Math.round(best.v*100);for(i=best.s;i<best.e;i++)used[i]=1}
   tk.forEach(function(w,j){
     if(/^(dolar|dolarlık|usd)$/.test(w)){r.p='USD';used[j]=1}
-    else if(/^(tl|lira|liralık|türk)$/.test(w)) used[j]=1;
+    else if(/^(pezo|peso|pezoluk|php)$/.test(w)){r.p='PHP';used[j]=1}
+    else if(/^(tl|lira|liralık)$/.test(w)){r.p='TRY';used[j]=1}
     else if(w==='dün'){var d=new Date();d.setDate(d.getDate()-1);r.d=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());used[j]=1}
     else if(w==='bugün'){r.d=today();used[j]=1}
     else if(/^(gelir|geliri|geldi|yattı)$/.test(w)){r.t='in';tSet=true;used[j]=1}
