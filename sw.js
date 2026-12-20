@@ -1,5 +1,5 @@
-// ECE CARİ: internet yokken de açılsın diye dosyaları telefonda saklar.
-var CACHE = 'ece-cari-3';
+// KESE: internet yokken de açılsın diye dosyaları telefonda saklar.
+var CACHE = 'ece-cari-4';
 var FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
