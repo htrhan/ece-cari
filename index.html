@@ -350,6 +350,19 @@ label.f input:focus{border-color:var(--brand)}
 <script>
 (function(){
 'use strict';
+var LKEY='ece-cari-dil', lang='tr';try{if(localStorage.getItem(LKEY)==='en')lang='en'}catch(e){}
+var EN={"Defter":"Ledger","Rapor":"Report","Tekrar dinle":"Listen again","Devam":"Continue","Vazgeç":"Cancel","Gider":"Expense","Gelir":"Income","Açıklama (isteğe bağlı)":"Note (optional)","Tarih":"Date","Kaydet":"Save","Kaydı sil":"Delete entry","Bir güne dokunun. Yeşil nokta gelir, kırmızı nokta gider olan günleri gösterir.":"Tap a day. A green dot marks days with income, a red dot days with expenses.","Ayın tamamını göster":"Show the whole month","Şifrenizi girin":"Enter your passcode","Kur alınıyor":"Getting rate","Örn. market iki yüz elli lira":"e.g. taxi two hundred fifty pesos","Örn. haftalık alışveriş":"e.g. weekly shopping","Ayarlar":"Settings","Önceki ay":"Previous month","Sonraki ay":"Next month","Para birimi":"Currency","Türk lirası":"Turkish lira","Dolar":"Dollar","Pezo":"Peso","Filipin pezosu":"Philippine peso","Yeni kayıt":"New entry","Sesle kayıt":"Voice entry","Kasa defteri":"Ledger","Tutar":"Amount","Sil":"Delete","Takvim":"Calendar","Şifre":"Passcode","Dolar kuru, yenilemek için dokunun":"Exchange rate, tap to refresh","Söylenen kayıt":"Spoken entry","Artı":"Plus","Eksi":"Minus","Virgül":"Decimal comma","Eşittir":"Equals","Ocak":"January","Şubat":"February","Mart":"March","Nisan":"April","Mayıs":"May","Haziran":"June","Temmuz":"July","Ağustos":"August","Eylül":"September","Ekim":"October","Kasım":"November","Aralık":"December","Pazar":"Sunday","Pazartesi":"Monday","Salı":"Tuesday","Çarşamba":"Wednesday","Perşembe":"Thursday","Cuma":"Friday","Cumartesi":"Saturday","Pt":"Mo","Sa":"Tu","Ça":"We","Pe":"Th","Cu":"Fr","Ct":"Sa","Pz":"Su","dolar ":"dollar ","pezo ":"peso "," · günün farkı":" · day's net"," · ay sonu ":" · month-end ","kasası":"balance"," (bugünkü kurla)":" (at today's rate)","↓ Gelir":"↓ Income","↑ Gider":"↑ Expense","Ay sonu kasası":"Month-end balance","Önceki aydan devreden":"Brought forward","Bu gün kayıt yok":"No entries on this day","Bu ay kayıt yok":"No entries this month","Alttaki + düğmesiyle ilk gelir ya da giderinizi yazın.":"Use the + button below to add your first income or expense.","Bugün":"Today","Giderler":"Expenses","Gelirler":"Income","Ay":"Month","Yıl":"Year","Kayıt girdikçe dağılım burada görünür.":"The breakdown appears here as you add entries.","Aylara göre":"By month","Fark":"Net","Toplam":"Total","Yazdır / PDF":"Print / PDF","Excel'e aktar":"Export to Excel","Bu yıl":"This year","Bu ay":"This month","Geçen ay":"Last month","Bilanço":"Statement","Toplam gelir":"Total income","Toplam gider":"Total expense","Ayın farkı":"Month's net","Ay sonu kasa":"Month-end balance","Hareketler":"Entries","Açıklama":"Note","Tür":"Category","Tarih;Tür;Kategori;Açıklama;Gelir;Gider":"Date;Type;Category;Note;Income;Expense","Toplam;;;;":"Total;;;;","Devreden;;;;":"Brought forward;;;;","Ay sonu kasa;;;;":"Month-end balance;;;;"," defteri":" ledger"," kasası":" balance"," kayıt":" entries","Adını değiştir":"Rename","Kasa defterleri":"Ledgers","Yeni defter ekle":"Add ledger","Kurlar":"Exchange rates","Kur henüz alınamadı":"Rate not available yet","Son güncelleme: ":"Last update: ","Dolar serbest piyasa satış kurudur, pezo uluslararası ortalama kurdan hesaplanır; banka ve döviz bürosu kurları biraz farklı olabilir.":"The dollar is the Turkish free-market selling rate; the peso is calculated from the international mid rate. Bank and exchange-office rates may differ slightly.","Kuru yenile":"Refresh rate","Giriş şifresi":"Passcode","Şifre açık. Uygulama her açılışta şifre sorar.":"Passcode is on. The app asks for it every time it opens.","Şifre kapalı. İsterseniz açılışta sorulacak bir şifre koyabilirsiniz.":"Passcode is off. You can set one to be asked when the app opens.","Şifreyi kaldır":"Remove passcode","Şifre koy":"Set passcode","Yedek":"Backup","Kayıtlar yalnızca bu telefonda durur; hiçbir yere gönderilmez. Telefon değişirse ya da uygulama silinirse kayıtlar da gider, bu yüzden ara ara yedek alın.":"Entries are kept only on this phone; nothing is sent anywhere. If you change phones or delete the app the entries are lost, so take a backup from time to time.","Yedek al":"Back up","Yedekten geri yükle":"Restore from backup","Toplam ":"Total "," kayıt · ECE CARİ":" entries · ECE CARİ","Giriş şifresi kaldırılsın mı?":"Remove the passcode?","Şifre kaldırıldı":"Passcode removed","Yeni şifre (4–8 rakam):":"New passcode (4–8 digits):","Şifre 4–8 rakam olmalı.":"The passcode must be 4–8 digits.","Şifreyi tekrar yazın:":"Enter the passcode again:","Şifreler aynı değil.":"The passcodes do not match.","Şifre kondu":"Passcode set","Yedekte ":"The backup has "," kayıt var. Telefondaki ":" entries. They will replace the "," kaydın yerine bunlar konacak. Devam edilsin mi?":" entries on this phone. Continue?","Yedek yüklendi":"Backup restored","Bu dosya bir ECE CARİ yedeği değil.":"This file is not an ECE CARİ backup.","Sonuç sıfırdan büyük olmalı.":"The result must be greater than zero.","Önce tutarı yazın.":"Enter the amount first.","Tarih seçin.":"Pick a date.","Kayıt güncellendi":"Entry updated"," kaydedildi":" saved","Alttaki kutuya dokunun, klavyedeki mikrofon tuşuna basıp söyleyin.":"Tap the box below, then press the microphone key on the keyboard and speak.","Ses duyulmadı. Tekrar dinle'ye basın ya da kutuya yazın.":"Nothing was heard. Press Listen again or type in the box.","Bu cihazda doğrudan dinleme açılamadı. Kutuya dokunup klavyedeki mikrofon tuşuyla söyleyebilirsiniz.":"Direct listening is not available on this device. Tap the box and use the microphone key on the keyboard.","Dinliyorum… Örn. “market iki yüz elli lira”":"Listening… e.g. “taxi two hundred fifty pesos”","Önce kaydı söyleyin ya da yazın.":"Say or type the entry first.","Kontrol edip Kaydet'e basın.":"Check it and press Save.","Tutarı anlayamadım, elle yazın.":"Could not catch the amount; type it in.","Kayıt yazılamadı: depolama dolu olabilir":"Could not save: storage may be full","bugün ":"today ","Kur alınamadı":"Rate unavailable","Kur güncellendi: ":"Rate updated: ","Kur alınamadı, internet yok olabilir":"Could not get the rate; you may be offline","Kur yenileniyor…":"Refreshing rate…","Bu kayıt silinsin mi?":"Delete this entry?","Kayıt silindi":"Entry deleted","Defter silindi":"Ledger deleted","Yeni kasa defterinin adı:":"Name of the new ledger:"," defteri açıldı":" ledger created","Defterin yeni adı:":"New name for the ledger:"};
+function T(h){if(lang!=='en')return h;return String(h).replace(/(^|>)([^<>]+)(?=<|$)/g,function(m,a,s){var x=EN[s];if(x===undefined){var k=s.trim();if(k&&EN[k]!==undefined)x=s.replace(k,EN[k])}return a+(x===undefined?s:x)})}
+function _(tr,en){return lang==='en'?en:tr}
+var CEN={'Market':'Groceries','Yemek':'Food','Ulaşım':'Transport','Fatura':'Bills','Kira':'Rent','Sağlık':'Health','Giyim':'Clothing','Diğer':'Other','Maaş':'Salary','Ek gelir':'Extra income'};
+function cn(c){return lang==='en'&&CEN[c]||c}
+function dn(a){return lang==='en'&&a==='Şahsi'?'Personal':a}
+if(lang==='en'){document.documentElement.lang='en';(function(){
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),x,L=[];while((x=w.nextNode()))L.push(x);
+  L.forEach(function(x){if(x.parentNode.nodeName!=='SCRIPT'&&x.nodeValue.trim())x.nodeValue=T(x.nodeValue)});
+  [].forEach.call(document.querySelectorAll('[aria-label],[placeholder]'),function(e){['aria-label','placeholder'].forEach(function(a){if(e.hasAttribute(a))e.setAttribute(a,T(e.getAttribute(a)))})});
+})()}
+
 var KEY='ece-cari-v1', PINKEY='ece-cari-pin', RKEY='ece-cari-kur', DKEY='ece-cari-defter';
 var CATS={out:['Market','Yemek','Ulaşım','Fatura','Kira','Sağlık','Giyim','Diğer'],in:['Maaş','Ek gelir','Diğer']};
 var EMO={'out|Market':'🛒','out|Yemek':'🍽️','out|Ulaşım':'🚗','out|Fatura':'💡','out|Kira':'🏠','out|Sağlık':'💊','out|Giyim':'👕','out|Diğer':'📦',
@@ -357,9 +370,9 @@ var EMO={'out|Market':'🛒','out|Yemek':'🍽️','out|Ulaşım':'🚗','out|Fa
 var COL={'out|Market':'#d4a437','out|Yemek':'#a8382b','out|Ulaşım':'#c0703a','out|Fatura':'#7d4a63','out|Kira':'#4d7a5a','out|Sağlık':'#c47a8a','out|Giyim':'#6e5a4a','out|Diğer':'#b3a696',
          'in|Maaş':'#2e7d4f','in|Ek gelir':'#8a9a3b','in|Diğer':'#b3a696'};
 function col(t,c){return COL[t+'|'+c]||'#a39686'}
-var MONTHS=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-var DAYS=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
-var SYM={TRY:'₺',USD:'$',PHP:'₱'}, CURNAME={TRY:'Türk lirası',USD:'Dolar',PHP:'Pezo'}, CURLOW={TRY:'',USD:'dolar ',PHP:'pezo '};
+var MONTHS=[T('Ocak'),T('Şubat'),T('Mart'),T('Nisan'),T('Mayıs'),T('Haziran'),T('Temmuz'),T('Ağustos'),T('Eylül'),T('Ekim'),T('Kasım'),T('Aralık')];
+var DAYS=[T('Pazar'),T('Pazartesi'),T('Salı'),T('Çarşamba'),T('Perşembe'),T('Cuma'),T('Cumartesi')];
+var SYM={TRY:'₺',USD:'$',PHP:'₱'}, CURNAME={TRY:T('Türk lirası'),USD:T('Dolar'),PHP:T('Pezo')}, CURLOW={TRY:'',USD:T('dolar '),PHP:T('pezo ')};
 var $=function(id){return document.getElementById(id)};
 
 var items=load();
@@ -375,12 +388,12 @@ function hasDef(id){return defs.list.some(function(x){return x.id===id})}
 function kOf(x){return hasDef(x.k)?x.k:defs.list[0].id}
 function kd(){if(!hasDef(defs.on))defs.on=defs.list[0].id;return defs.on}
 function kAd(id){var r=defs.list.filter(function(x){return x.id===id})[0];return r?r.ad:''}
-function defBtns(sel,plus){return defs.list.map(function(x){return '<button data-kd="'+esc(x.id)+'"'+(x.id===sel?' class="on"':'')+'>'+esc(x.ad)+'</button>'}).join('')+(plus?'<button data-kd="+" aria-label="Yeni defter ekle">+</button>':'')}
+function defBtns(sel,plus){return defs.list.map(function(x){return '<button data-kd="'+esc(x.id)+'"'+(x.id===sel?' class="on"':'')+'>'+esc(dn(x.ad))+'</button>'}).join('')+(plus?'<button data-kd="+" aria-label="Yeni defter ekle">+</button>':'')}
 function addDef(){
-  var ad=prompt('Yeni kasa defterinin adı:');
+  var ad=prompt(T('Yeni kasa defterinin adı:'));
   if(ad===null) return; ad=ad.trim().slice(0,20);
   if(!ad){return}
-  var id='d'+Date.now();defs.list.push({id:id,ad:ad});defs.on=id;saveDefs();day=null;render();toast(ad+' defteri açıldı');
+  var id='d'+Date.now();defs.list.push({id:id,ad:ad});defs.on=id;saveDefs();day=null;render();toast(ad+T(' defteri açıldı'));
 }
 var ym=today().slice(0,7), tab='defter', cur='TRY', form={id:null,t:'out',c:'Diğer',p:'TRY'};
 var kur=loadKur();
@@ -388,7 +401,7 @@ var day=null, calM=null;
 function inDay(){return tab==='defter'&&!!day}
 
 function load(){try{var a=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){toast('Kayıt yazılamadı: depolama dolu olabilir')}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){toast(T('Kayıt yazılamadı: depolama dolu olabilir'))}}
 function loadKur(){try{var k=JSON.parse(localStorage.getItem(RKEY)||'null');return k&&k.r>0?k:null}catch(e){return null}}
 function pad(n){return (n<10?'0':'')+n}
 function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
@@ -423,12 +436,12 @@ function kurTxt(){return kur?kur.r.toLocaleString('tr-TR',{minimumFractionDigits
 function kurWhen(){
   if(!kur) return '';
   var d=new Date(kur.t), same=d.toDateString()===new Date().toDateString();
-  return (same?'bugün ':pad(d.getDate())+'.'+pad(d.getMonth()+1)+' ')+pad(d.getHours())+':'+pad(d.getMinutes());
+  return (same?T('bugün '):pad(d.getDate())+'.'+pad(d.getMonth()+1)+' ')+pad(d.getHours())+':'+pad(d.getMinutes());
 }
 function renderKur(){
   var b=$('rate'), old=kur&&Date.now()-kur.t>36e5*12;
   b.className='rate'+(!kur?' none':old?' old':'');
-  $('rateTxt').innerHTML=!kur?'Kur alınamadı':cur==='PHP'&&kur.php?'1 ₱ = '+k4(kur.php)+' ₺':'1 $ = '+kurTxt()+' ₺';
+  $('rateTxt').innerHTML=!kur?T('Kur alınamadı'):cur==='PHP'&&kur.php?'1 ₱ = '+k4(kur.php)+' ₺':'1 $ = '+kurTxt()+' ₺';
 }
 function getJson(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
 function fetchKur(manual){
@@ -442,8 +455,8 @@ function fetchKur(manual){
     var r=o.r;
     kur={r:r,php:o.php,t:Date.now()};
     try{localStorage.setItem(RKEY,JSON.stringify(kur))}catch(e){}
-    render(); if(manual) toast('Kur güncellendi: '+kurTxt()+' ₺');
-  }).catch(function(){renderKur(); if(manual) toast('Kur alınamadı, internet yok olabilir')});
+    render(); if(manual) toast(T('Kur güncellendi: ')+kurTxt()+' ₺');
+  }).catch(function(){renderKur(); if(manual) toast(T('Kur alınamadı, internet yok olabilir'))});
 }
 function kurIfStale(){if(!kur||!kur.php||Date.now()-kur.t>18e5) fetchKur(false)}
 
@@ -452,15 +465,15 @@ function renderDefter(){
   var dm=inDay(), all=ofMonth(ym), list=dm?all.filter(function(x){return x.d===day}):all;
   var s=sums(list), dv=carry(ym), kasa=dv+sums(all).n, big=dm?s.n:kasa;
   var dd0=dm?new Date(day+'T12:00:00'):null;
-  var eq=kurOf(cur)?'≈ '+tl(Math.round(big*kurOf(cur)),'TRY')+' (bugünkü kurla)':'';
-  var h='<div class="hero"><div class="lbl">'+(dm?(+day.slice(8))+' '+MONTHS[dd0.getMonth()]+', '+DAYS[dd0.getDay()]+' · günün farkı':esc(kAd(kd()))+' · ay sonu '+CURLOW[cur]+'kasası')+'</div>'+
+  var eq=kurOf(cur)?'≈ '+tl(Math.round(big*kurOf(cur)),'TRY')+T(' (bugünkü kurla)'):'';
+  var h='<div class="hero"><div class="lbl">'+(dm?(+day.slice(8))+' '+MONTHS[dd0.getMonth()]+', '+DAYS[dd0.getDay()]+T(' · günün farkı'):esc(dn(kAd(kd())))+T(' · ay sonu ')+CURLOW[cur]+T('kasası'))+'</div>'+
     '<div class="big num">'+(dm&&big>0?'+':'')+tl(big)+'</div><div class="eq num">'+eq+'</div>'+
-    '<div class="duo"><div class="glass"><div style="min-width:0"><span>↓ Gelir</span><b class="num">'+tl(s.i)+'</b></div></div>'+
-    '<div class="glass"><div style="min-width:0"><span>↑ Gider</span><b class="num">'+tl(s.o)+'</b></div></div></div>'+
-    '<div class="carry"><span>'+(dm?'Ay sonu kasası':'Önceki aydan devreden')+'</span><b class="num">'+tl(dm?kasa:dv)+'</b></div></div>';
-  if(dm) h+='<button class="back" id="bMonth">‹ '+MONTHS[+ym.slice(5)-1]+' ayının tamamı</button>';
+    T('<div class="duo"><div class="glass"><div style="min-width:0"><span>↓ Gelir</span><b class="num">')+tl(s.i)+'</b></div></div>'+
+    T('<div class="glass"><div style="min-width:0"><span>↑ Gider</span><b class="num">')+tl(s.o)+'</b></div></div></div>'+
+    '<div class="carry"><span>'+(dm?T('Ay sonu kasası'):T('Önceki aydan devreden'))+'</span><b class="num">'+tl(dm?kasa:dv)+'</b></div></div>';
+  if(dm) h+='<button class="back" id="bMonth">‹ '+_(MONTHS[+ym.slice(5)-1]+' ayının tamamı','All of '+MONTHS[+ym.slice(5)-1])+'</button>';
   if(!list.length){
-    h+='<div class="empty"><div>🗒️</div><b>'+(dm?'Bu gün kayıt yok':'Bu ay kayıt yok')+'</b>Alttaki + düğmesiyle ilk gelir ya da giderinizi yazın.</div>';
+    h+='<div class="empty"><div>🗒️</div><b>'+(dm?T('Bu gün kayıt yok'):T('Bu ay kayıt yok'))+T('</b>Alttaki + düğmesiyle ilk gelir ya da giderinizi yazın.</div>');
   }else{
     list.sort(function(a,b){return a.d<b.d?1:a.d>b.d?-1:b.id-a.id});
     var last='';
@@ -469,11 +482,11 @@ function renderDefter(){
         if(last) h+='</div>';
         last=x.d;
         var dd=new Date(x.d+'T12:00:00'), ds=sums(list.filter(function(y){return y.d===x.d})).n;
-        var lbl=x.d===today()?'Bugün':(+x.d.slice(8))+' '+MONTHS[dd.getMonth()]+', '+DAYS[dd.getDay()];
+        var lbl=x.d===today()?T('Bugün'):(+x.d.slice(8))+' '+MONTHS[dd.getMonth()]+', '+DAYS[dd.getDay()];
         h+='<div class="day"><span>'+lbl+'</span><span class="num">'+(ds>0?'+':'')+tl(ds)+'</span></div><div class="card list">';
       }
       h+='<button class="row" data-id="'+x.id+'"><span class="emo '+x.t+'">'+emo(x.t,x.c)+'</span>'+
-        '<span class="txt"><b>'+esc(x.n||x.c)+'</b>'+(x.n?'<small>'+esc(x.c)+'</small>':'')+'</span>'+
+        '<span class="txt"><b>'+esc(x.n||cn(x.c))+'</b>'+(x.n?'<small>'+esc(cn(x.c))+'</small>':'')+'</span>'+
         '<span class="amt num '+(x.t==='in'?'pos':'neg')+'">'+(x.t==='in'?'+':'−')+tl(x.a)+'</span></button>';
     });
     h+='</div>';
@@ -494,13 +507,13 @@ function donut(g,t,total){
   g.forEach(function(r){var len=r.a/total*C;
     h+='<circle cx="60" cy="60" r="46" fill="none" stroke="'+col(t,r.k)+'" stroke-width="16" stroke-linecap="butt" stroke-dasharray="'+Math.max(len-1.2,0.6).toFixed(2)+' '+C.toFixed(2)+'" stroke-dashoffset="'+(-acc).toFixed(2)+'" transform="rotate(-90 60 60)"/>';
     acc+=len;
-    L+='<div><i style="background:'+col(t,r.k)+'"></i><span>'+esc(r.k)+'</span><b>%'+pct(r.a,total)+'</b></div>';
+    L+='<div><i style="background:'+col(t,r.k)+'"></i><span>'+esc(cn(r.k))+'</span><b>%'+pct(r.a,total)+'</b></div>';
   });
-  return '<div class="dl"><div class="donutbox"><svg class="donut" viewBox="0 0 120 120">'+h+'</svg><div><small>'+(t==='in'?'Gelir':'Gider')+'</small><b class="num">'+tl(total)+'</b></div></div><div class="lg">'+L+'</div></div>';
+  return '<div class="dl"><div class="donutbox"><svg class="donut" viewBox="0 0 120 120">'+h+'</svg><div><small>'+(t==='in'?T('Gelir'):T('Gider'))+'</small><b class="num">'+tl(total)+'</b></div></div><div class="lg">'+L+'</div></div>';
 }
 function catRows(g,t,total){
   return g.map(function(r){var p=total?Math.max(Math.round(r.a*100/total),1):0;
-    return '<div class="cat"><span class="emo '+t+'">'+emo(t,r.k)+'</span><div class="body"><div><span>'+esc(r.k)+' <small>%'+pct(r.a,total)+'</small></span><b class="num">'+tl(r.a)+'</b></div>'+
+    return '<div class="cat"><span class="emo '+t+'">'+emo(t,r.k)+'</span><div class="body"><div><span>'+esc(cn(r.k))+' <small>%'+pct(r.a,total)+'</small></span><b class="num">'+tl(r.a)+'</b></div>'+
       '<div class="prog"><i style="width:'+p+'%;background:'+col(t,r.k)+'"></i></div></div></div>'}).join('');
 }
 function strip(){
@@ -508,13 +521,13 @@ function strip(){
   if(rapP==='yil'){
     var y0=+now.slice(0,4), ys=+ym.slice(0,4); lo=Math.min(y0,ys); hi=Math.max(y0,ys);
     mine().forEach(function(x){var y=+x.d.slice(0,4);if(y<lo)lo=y;if(y>hi)hi=y});
-    for(var y=lo;y<=hi&&i<60;y++,i++) h+='<button data-y="'+y+'"'+(y===ys?' class="on"':'')+'>'+(y===y0?'Bu yıl':y)+'</button>';
+    for(var y=lo;y<=hi&&i<60;y++,i++) h+='<button data-y="'+y+'"'+(y===ys?' class="on"':'')+'>'+(y===y0?T('Bu yıl'):y)+'</button>';
   }else{
     lo=shift(now,-5); hi=now; if(ym<lo)lo=ym; if(ym>hi)hi=ym;
     mine().forEach(function(x){var m=x.d.slice(0,7);if(m<lo)lo=m;if(m>hi)hi=m});
     var prev=shift(now,-1);
     for(var m=lo;m<=hi&&i<240;m=shift(m,1),i++)
-      h+='<button data-sm="'+m+'"'+(m===ym?' class="on"':'')+'>'+(m===now?'Bu ay':m===prev?'Geçen ay':MONTHS[+m.slice(5)-1].slice(0,3)+' '+m.slice(0,4))+'</button>';
+      h+='<button data-sm="'+m+'"'+(m===ym?' class="on"':'')+'>'+(m===now?T('Bu ay'):m===prev?T('Geçen ay'):MONTHS[+m.slice(5)-1].slice(0,3)+' '+m.slice(0,4))+'</button>';
   }
   return '<div class="strip" id="strip">'+h+'</div>';
 }
@@ -525,26 +538,25 @@ function yearRows(y){
 }
 function renderRapor(){
   var list=rapList(), s=sums(list), total=rapT==='in'?s.i:s.o, g=groupBy(list,rapT), y=ym.slice(0,4);
-  var donem=rapP==='yil'?y+' yılında':monthLabel(ym)+' ayında';
-  var h='<div class="seg"><button data-rt="out" class="out'+(rapT==='out'?' on':'')+'">Giderler</button><button data-rt="in" class="in'+(rapT==='in'?' on':'')+'">Gelirler</button></div>'+
-    '<div class="prow"><div class="cur" id="rapMode"><button data-rp="ay"'+(rapP==='ay'?' class="on"':'')+'>Ay</button><button data-rp="yil"'+(rapP==='yil'?' class="on"':'')+'>Yıl</button></div>'+strip()+'</div>';
+  var h='<div class="seg"><button data-rt="out" class="out'+(rapT==='out'?' on':'')+T('">Giderler</button><button data-rt="in" class="in')+(rapT==='in'?' on':'')+T('">Gelirler</button></div>')+
+    '<div class="prow"><div class="cur" id="rapMode"><button data-rp="ay"'+(rapP==='ay'?' class="on"':'')+T('>Ay</button><button data-rp="yil"')+(rapP==='yil'?' class="on"':'')+T('>Yıl</button></div>')+strip()+'</div>';
   if(!total){
-    h+='<div class="empty"><div>📊</div><b>'+donem+' '+(rapT==='in'?'gelir':'gider')+' kaydı yok</b>Kayıt girdikçe dağılım burada görünür.</div>';
+    h+='<div class="empty"><div>📊</div><b>'+_((rapP==='yil'?y+' yılında':monthLabel(ym)+' ayında')+' '+(rapT==='in'?'gelir':'gider')+' kaydı yok','No '+(rapT==='in'?'income':'expense')+' entries in '+(rapP==='yil'?y:monthLabel(ym)))+'</b>'+T('Kayıt girdikçe dağılım burada görünür.</div>');
   }else{
     h+='<div class="card" style="margin-top:14px">'+donut(g,rapT,total)+'</div>'+
        '<div class="card" style="margin-top:12px">'+catRows(g,rapT,total)+'</div>';
   }
   if(rapP==='yil'){
     var yr=yearRows(y);
-    h+='<h2>Aylara göre</h2><div class="card"><table><thead><tr><th>Ay</th><th>Gelir</th><th>Gider</th><th>Fark</th></tr></thead><tbody>';
+    h+=T('<h2>Aylara göre</h2><div class="card"><table><thead><tr><th>Ay</th><th>Gelir</th><th>Gider</th><th>Fark</th></tr></thead><tbody>');
     yr.rows.forEach(function(r){
       if(!r.s.i&&!r.s.o) return;
       h+='<tr class="tap" data-m="'+r.m+'"><td>'+MONTHS[+r.m.slice(5)-1]+'</td><td class="num">'+nf(r.s.i)+'</td><td class="num">'+nf(r.s.o)+'</td><td class="num '+cls(r.s.n)+'">'+nf(r.s.n)+'</td></tr>';
     });
-    h+='<tr class="sum"><td>Toplam</td><td class="num">'+nf(yr.T.i)+'</td><td class="num">'+nf(yr.T.o)+'</td><td class="num '+cls(yr.T.i-yr.T.o)+'">'+nf(yr.T.i-yr.T.o)+'</td></tr></tbody></table></div>';
+    h+=T('<tr class="sum"><td>Toplam</td><td class="num">')+nf(yr.T.i)+'</td><td class="num">'+nf(yr.T.o)+'</td><td class="num '+cls(yr.T.i-yr.T.o)+'">'+nf(yr.T.i-yr.T.o)+'</td></tr></tbody></table></div>';
   }else{
-    h+='<div class="btns two"><button class="btn" id="bPdf">Yazdır / PDF</button><button class="btn ghost" id="bCsv" style="background:var(--card);box-shadow:var(--shadow)">Excel\'e aktar</button></div>'+
-       '<p class="note">'+monthLabel(ym)+' ayının bütün hareketlerini ve bilançosunu verir.</p>';
+    h+=T('<div class="btns two"><button class="btn" id="bPdf">Yazdır / PDF</button><button class="btn ghost" id="bCsv" style="background:var(--card);box-shadow:var(--shadow)">Excel\'e aktar</button></div>')+
+       '<p class="note">'+_(monthLabel(ym)+' ayının bütün hareketlerini ve bilançosunu verir.','Gives all entries and the statement for '+monthLabel(ym)+'.')+'</p>';
   }
   $('v-rapor').innerHTML=h;
   var st=$('strip'), on=st&&st.querySelector('.on');
@@ -552,14 +564,14 @@ function renderRapor(){
 }
 function buildPrint(){
   var list=ofMonth(ym).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.id-b.id}), s=sums(list), dv=carry(ym);
-  var h='<h1>ECE CARİ</h1><p>'+esc(kAd(kd()))+' defteri · '+monthLabel(ym)+' aylık bilanço · '+CURNAME[cur]+' kasası · '+new Date().toLocaleDateString('tr-TR')+' tarihinde alındı</p>'+
-    '<h3>Bilanço</h3><table>'+
-    '<tr><td>Önceki aydan devreden</td><td>'+tl(dv)+'</td></tr><tr><td>Toplam gelir</td><td>'+tl(s.i)+'</td></tr>'+
-    '<tr><td>Toplam gider</td><td>'+tl(s.o)+'</td></tr><tr><td>Ayın farkı</td><td>'+tl(s.n)+'</td></tr>'+
-    '<tr class="sum"><td>Ay sonu kasa</td><td>'+tl(dv+s.n)+'</td></tr></table>'+
-    '<h3>Hareketler</h3><table><thead><tr><th>Tarih</th><th style="text-align:left">Açıklama</th><th style="text-align:left">Tür</th><th>Gelir</th><th>Gider</th></tr></thead><tbody>';
-  list.forEach(function(x){h+='<tr><td>'+x.d.slice(8)+'.'+x.d.slice(5,7)+'.'+x.d.slice(0,4)+'</td><td style="text-align:left">'+esc(x.n||'')+'</td><td style="text-align:left">'+esc(x.c)+'</td><td>'+(x.t==='in'?nf(x.a):'')+'</td><td>'+(x.t==='out'?nf(x.a):'')+'</td></tr>'});
-  h+='<tr class="sum"><td colspan="3">Toplam</td><td>'+nf(s.i)+'</td><td>'+nf(s.o)+'</td></tr></tbody></table>';
+  var h='<h1>ECE CARİ</h1><p>'+_(esc(kAd(kd()))+' defteri · '+monthLabel(ym)+' aylık bilanço · '+CURNAME[cur]+' kasası · '+new Date().toLocaleDateString('tr-TR')+' tarihinde alındı',esc(dn(kAd(kd())))+' ledger · '+monthLabel(ym)+' monthly statement · '+CURNAME[cur]+' · printed '+new Date().toLocaleDateString('en-GB'))+'</p>'+
+    T('<h3>Bilanço</h3><table>')+
+    T('<tr><td>Önceki aydan devreden</td><td>')+tl(dv)+T('</td></tr><tr><td>Toplam gelir</td><td>')+tl(s.i)+'</td></tr>'+
+    T('<tr><td>Toplam gider</td><td>')+tl(s.o)+T('</td></tr><tr><td>Ayın farkı</td><td>')+tl(s.n)+'</td></tr>'+
+    T('<tr class="sum"><td>Ay sonu kasa</td><td>')+tl(dv+s.n)+'</td></tr></table>'+
+    T('<h3>Hareketler</h3><table><thead><tr><th>Tarih</th><th style="text-align:left">Açıklama</th><th style="text-align:left">Tür</th><th>Gelir</th><th>Gider</th></tr></thead><tbody>');
+  list.forEach(function(x){h+='<tr><td>'+x.d.slice(8)+'.'+x.d.slice(5,7)+'.'+x.d.slice(0,4)+'</td><td style="text-align:left">'+esc(x.n||'')+'</td><td style="text-align:left">'+esc(cn(x.c))+'</td><td>'+(x.t==='in'?nf(x.a):'')+'</td><td>'+(x.t==='out'?nf(x.a):'')+'</td></tr>'});
+  h+=T('<tr class="sum"><td colspan="3">Toplam</td><td>')+nf(s.i)+'</td><td>'+nf(s.o)+'</td></tr></tbody></table>';
   $('print').innerHTML=h;
 }
 function giveFile(name,text,type){
@@ -576,9 +588,9 @@ function giveFile(name,text,type){
 function csv(){
   var list=ofMonth(ym).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:a.id-b.id}), s=sums(list), dv=carry(ym);
   var q=function(v){return '"'+String(v).replace(/"/g,'""')+'"'};
-  var L=['ECE CARİ;'+q(kAd(kd())+' defteri')+';'+monthLabel(ym)+';'+CURNAME[cur]+' kasası','','Tarih;Tür;Kategori;Açıklama;Gelir;Gider'];
-  list.forEach(function(x){L.push([x.d.slice(8)+'.'+x.d.slice(5,7)+'.'+x.d.slice(0,4),x.t==='in'?'Gelir':'Gider',q(x.c),q(x.n||''),x.t==='in'?plain(x.a):'',x.t==='out'?plain(x.a):''].join(';'))});
-  L.push('','Toplam;;;;'+plain(s.i)+';'+plain(s.o),'Devreden;;;;'+plain(dv)+';','Ay sonu kasa;;;;'+plain(dv+s.n)+';');
+  var L=['ECE CARİ;'+q(dn(kAd(kd()))+T(' defteri'))+';'+monthLabel(ym)+';'+CURNAME[cur]+T(' kasası'),'',T('Tarih;Tür;Kategori;Açıklama;Gelir;Gider')];
+  list.forEach(function(x){L.push([x.d.slice(8)+'.'+x.d.slice(5,7)+'.'+x.d.slice(0,4),x.t==='in'?T('Gelir'):T('Gider'),q(cn(x.c)),q(x.n||''),x.t==='in'?plain(x.a):'',x.t==='out'?plain(x.a):''].join(';'))});
+  L.push('',T('Toplam;;;;')+plain(s.i)+';'+plain(s.o),T('Devreden;;;;')+plain(dv)+';',T('Ay sonu kasa;;;;')+plain(dv+s.n)+';');
   giveFile('ece-cari-'+ym+(cur==='USD'?'-dolar':cur==='PHP'?'-pezo':'')+'.csv','\ufeff'+L.join('\r\n'),'text/csv');
 }
 
@@ -586,32 +598,33 @@ function csv(){
 function renderAyar(){
   var hasPin=!!localStorage.getItem(PINKEY);
     var dh=defs.list.map(function(x){var n=items.filter(function(i){return kOf(i)===x.id}).length;
-    return '<div class="drow"><div><b>'+esc(x.ad)+'</b><small>'+n+' kayıt</small></div><button data-dr="'+esc(x.id)+'">Adını değiştir</button>'+(defs.list.length>1?'<button data-dx="'+esc(x.id)+'" style="color:var(--out)">Sil</button>':'')+'</div>'}).join('');
-  $('v-ayar').innerHTML='<h2 style="margin-top:6px">Kasa defterleri</h2><div class="card">'+dh+
-    '<div class="btns"><button class="btn ghost" id="bDef">Yeni defter ekle</button></div></div>'+
-    '<h2>Kurlar</h2><div class="card">'+
-    '<div style="font-size:24px;font-weight:800" class="num">'+(kur?'1 $ = '+kurTxt()+' ₺':'Kur henüz alınamadı')+'</div>'+
-    (kur&&kur.php?'<div style="font-weight:700;margin-top:2px" class="num">1 ₱ = '+k4(kur.php)+' ₺</div>':'')+'<div class="note" style="margin:4px 0 0">'+(kur?'Son güncelleme: '+kurWhen()+'. ':'')+'Dolar serbest piyasa satış kurudur, pezo uluslararası ortalama kurdan hesaplanır; banka ve döviz bürosu kurları biraz farklı olabilir.</div>'+
-    '<div class="btns"><button class="btn ghost" id="bKur">Kuru yenile</button></div></div>'+
-    '<h2>Giriş şifresi</h2><div class="card">'+
-    '<div>'+(hasPin?'Şifre açık. Uygulama her açılışta şifre sorar.':'Şifre kapalı. İsterseniz açılışta sorulacak bir şifre koyabilirsiniz.')+'</div>'+
-    '<div class="btns"><button class="btn ghost" id="bPin">'+(hasPin?'Şifreyi kaldır':'Şifre koy')+'</button></div></div>'+
-    '<h2>Yedek</h2><div class="card"><div>Kayıtlar yalnızca bu telefonda durur; hiçbir yere gönderilmez. Telefon değişirse ya da uygulama silinirse kayıtlar da gider, bu yüzden ara ara yedek alın.</div>'+
-    '<div class="btns"><button class="btn" id="bBackup">Yedek al</button><button class="btn ghost" id="bRestore">Yedekten geri yükle</button></div>'+
+    return '<div class="drow"><div><b>'+esc(dn(x.ad))+'</b><small>'+n+T(' kayıt</small></div><button data-dr="')+esc(x.id)+T('">Adını değiştir</button>')+(defs.list.length>1?'<button data-dx="'+esc(x.id)+T('" style="color:var(--out)">Sil</button>'):'')+'</div>'}).join('');
+  $('v-ayar').innerHTML='<h2 style="margin-top:6px">Dil / Language</h2><div class="card"><div class="cur flat" style="display:grid"><button data-lg="tr"'+(lang==='tr'?' class="on"':'')+'>Türkçe</button><button data-lg="en"'+(lang==='en'?' class="on"':'')+'>English</button></div></div>'+
+    T('<h2>Kasa defterleri</h2><div class="card">')+dh+
+    T('<div class="btns"><button class="btn ghost" id="bDef">Yeni defter ekle</button></div></div>')+
+    T('<h2>Kurlar</h2><div class="card">')+
+    '<div style="font-size:24px;font-weight:800" class="num">'+(kur?'1 $ = '+kurTxt()+' ₺':T('Kur henüz alınamadı'))+'</div>'+
+    (kur&&kur.php?'<div style="font-weight:700;margin-top:2px" class="num">1 ₱ = '+k4(kur.php)+' ₺</div>':'')+'<div class="note" style="margin:4px 0 0">'+(kur?T('Son güncelleme: ')+kurWhen()+'. ':'')+T('Dolar serbest piyasa satış kurudur, pezo uluslararası ortalama kurdan hesaplanır; banka ve döviz bürosu kurları biraz farklı olabilir.</div>')+
+    T('<div class="btns"><button class="btn ghost" id="bKur">Kuru yenile</button></div></div>')+
+    T('<h2>Giriş şifresi</h2><div class="card">')+
+    '<div>'+(hasPin?T('Şifre açık. Uygulama her açılışta şifre sorar.'):T('Şifre kapalı. İsterseniz açılışta sorulacak bir şifre koyabilirsiniz.'))+'</div>'+
+    '<div class="btns"><button class="btn ghost" id="bPin">'+(hasPin?T('Şifreyi kaldır'):T('Şifre koy'))+'</button></div></div>'+
+    T('<h2>Yedek</h2><div class="card"><div>Kayıtlar yalnızca bu telefonda durur; hiçbir yere gönderilmez. Telefon değişirse ya da uygulama silinirse kayıtlar da gider, bu yüzden ara ara yedek alın.</div>')+
+    T('<div class="btns"><button class="btn" id="bBackup">Yedek al</button><button class="btn ghost" id="bRestore">Yedekten geri yükle</button></div>')+
     '<input type="file" id="fileIn" accept=".json,application/json" class="hide"></div>'+
-    '<p class="note">Toplam '+items.length+' kayıt · ECE CARİ</p>';
+    T('<p class="note">Toplam ')+items.length+T(' kayıt · ECE CARİ</p>');
 }
 function simpleHash(s){var h=5381;for(var i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return 'h'+(h>>>0).toString(36)}
 function togglePin(){
   if(localStorage.getItem(PINKEY)){
-    if(confirm('Giriş şifresi kaldırılsın mı?')){localStorage.removeItem(PINKEY);renderAyar();toast('Şifre kaldırıldı')}
+    if(confirm(T('Giriş şifresi kaldırılsın mı?'))){localStorage.removeItem(PINKEY);renderAyar();toast(T('Şifre kaldırıldı'))}
     return;
   }
-  var p=prompt('Yeni şifre (4–8 rakam):');
+  var p=prompt(T('Yeni şifre (4–8 rakam):'));
   if(p===null) return;
-  if(!/^\d{4,8}$/.test(p)){alert('Şifre 4–8 rakam olmalı.');return}
-  if(prompt('Şifreyi tekrar yazın:')!==p){alert('Şifreler aynı değil.');return}
-  localStorage.setItem(PINKEY,simpleHash(p));renderAyar();toast('Şifre kondu');
+  if(!/^\d{4,8}$/.test(p)){alert(T('Şifre 4–8 rakam olmalı.'));return}
+  if(prompt(T('Şifreyi tekrar yazın:'))!==p){alert(T('Şifreler aynı değil.'));return}
+  localStorage.setItem(PINKEY,simpleHash(p));renderAyar();toast(T('Şifre kondu'));
 }
 function restore(file){
   var r=new FileReader();
@@ -622,9 +635,9 @@ function restore(file){
       var ok=a.filter(function(x){return x&&(x.t==='in'||x.t==='out')&&Number.isInteger(x.a)&&x.a>0&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)})
         .map(function(x,i){return {id:+x.id||Date.now()+i,t:x.t,a:x.a,d:x.d,p:pOf(x),k:String(x.k||''),c:String(x.c||'Diğer').slice(0,30),n:String(x.n||'').slice(0,80)}});
       if(!ok.length) throw 0;
-      if(!confirm('Yedekte '+ok.length+' kayıt var. Telefondaki '+items.length+' kaydın yerine bunlar konacak. Devam edilsin mi?')) return;
-      items=ok;save();if(nd){defs=nd;saveDefs()}day=null;render();toast('Yedek yüklendi');
-    }catch(e){alert('Bu dosya bir ECE CARİ yedeği değil.')}
+      if(!confirm(T('Yedekte ')+ok.length+T(' kayıt var. Telefondaki ')+items.length+T(' kaydın yerine bunlar konacak. Devam edilsin mi?'))) return;
+      items=ok;save();if(nd){defs=nd;saveDefs()}day=null;render();toast(T('Yedek yüklendi'));
+    }catch(e){alert(T('Bu dosya bir ECE CARİ yedeği değil.'))}
   };
   r.readAsText(file);
 }
@@ -634,7 +647,7 @@ function setType(t){
   form.t=t;
   [].forEach.call($('seg').children,function(b){b.classList.toggle('on',b.dataset.t===t)});
   if(CATS[t].indexOf(form.c)<0) form.c=CATS[t][CATS[t].length-1];
-  $('tiles').innerHTML=CATS[t].map(function(c){return '<button data-c="'+c+'"'+(c===form.c?' class="on"':'')+'><span>'+emo(t,c)+'</span>'+c+'</button>'}).join('');
+  $('tiles').innerHTML=CATS[t].map(function(c){return '<button data-c="'+c+'"'+(c===form.c?' class="on"':'')+'><span>'+emo(t,c)+'</span>'+cn(c)+'</button>'}).join('');
 }
 var expr='';
 function showAmt(){
@@ -660,7 +673,7 @@ function key(k){
   else if(k==='='){
     var v=evalExpr();
     if(v>0) expr=plain(v).replace(/,00$/,'');
-    else if(expr) $('fErr').textContent='Sonuç sıfırdan büyük olmalı.';
+    else if(expr) $('fErr').textContent=T('Sonuç sıfırdan büyük olmalı.');
   }
   else if(k==='+'||k==='-'){
     if(!expr) return;
@@ -694,62 +707,69 @@ function openForm(x){
 function closeForm(){$('veil').classList.remove('open');document.activeElement&&document.activeElement.blur()}
 function submit(){
   var a=evalExpr(), d=$('fDate').value;
-  if(!(a>0)){$('fErr').textContent='Önce tutarı yazın.';return}
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('fErr').textContent='Tarih seçin.';return}
+  if(!(a>0)){$('fErr').textContent=T('Önce tutarı yazın.');return}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){$('fErr').textContent=T('Tarih seçin.');return}
   var rec={id:form.id||Date.now(),t:form.t,a:a,d:d,p:form.p,k:form.k,c:form.c,n:$('fNote').value.trim()};
   if(form.id){items=items.map(function(x){return x.id===form.id?rec:x})}else items.push(rec);
   save();ym=d.slice(0,7);if(day)day=d;cur=rec.p;defs.on=rec.k;saveDefs();if(tab==='ayar')tab='defter';closeForm();render();
-  toast(form.id?'Kayıt güncellendi':(rec.t==='in'?'Gelir':'Gider')+' kaydedildi'+(defs.list.length>1?' · '+kAd(rec.k):''));
+  toast(form.id?T('Kayıt güncellendi'):(rec.t==='in'?T('Gelir'):T('Gider'))+T(' kaydedildi')+(defs.list.length>1?' · '+dn(kAd(rec.k)):''));
 }
 
 /* ---------- Sesle kayıt ---------- */
 var SR=window.SpeechRecognition||window.webkitSpeechRecognition, dinle=null;
-var SAYI={'sıfır':0,'bir':1,'iki':2,'üç':3,'dört':4,'beş':5,'altı':6,'yedi':7,'sekiz':8,'dokuz':9,'on':10,'yirmi':20,'otuz':30,'kırk':40,'elli':50,'altmış':60,'yetmiş':70,'seksen':80,'doksan':90};
-var KEL={out:{'Market':['market','bakkal','manav','alışveriş','kasap'],'Yemek':['yemek','lokanta','restoran','kahve','kahvaltı','çay','döner','pizza'],
+var SAYI=lang==='en'?{zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90}
+  :{'sıfır':0,'bir':1,'iki':2,'üç':3,'dört':4,'beş':5,'altı':6,'yedi':7,'sekiz':8,'dokuz':9,'on':10,'yirmi':20,'otuz':30,'kırk':40,'elli':50,'altmış':60,'yetmiş':70,'seksen':80,'doksan':90};
+var W=lang==='en'?{h:'hundred',k:'thousand',m:'million',b:'half'}:{h:'yüz',k:'bin',m:'milyon',b:'buçuk'};
+var KEL=lang==='en'?{out:{'Market':['grocer','supermarket','market','shop'],'Yemek':['food','lunch','dinner','breakfast','restaurant','coffee','meal','snack'],
+  'Ulaşım':['transport','taxi','grab','gas','fuel','bus','jeep','parking','fare','flight'],'Fatura':['bill','electric','water','internet','phone','load'],
+  'Kira':['rent'],'Sağlık':['health','pharmacy','medicine','doctor','hospital'],'Giyim':['cloth','shoe','shirt','dress'],'Diğer':['other']},
+  in:{'Maaş':['salary','payroll','wage'],'Ek gelir':['bonus','extra'],'Diğer':['other']}}:{out:{'Market':['market','bakkal','manav','alışveriş','kasap'],'Yemek':['yemek','lokanta','restoran','kahve','kahvaltı','çay','döner','pizza'],
   'Ulaşım':['ulaşım','taksi','benzin','yakıt','mazot','otobüs','dolmuş','otopark','metro','uçak'],'Fatura':['fatura','elektrik','doğalgaz','internet','telefon','su'],
   'Kira':['kira','aidat'],'Sağlık':['sağlık','eczane','ilaç','doktor','hastane'],'Giyim':['giyim','ayakkabı','elbise','kıyafet','gömlek','pantolon'],'Diğer':['diğer']},
   in:{'Maaş':['maaş'],'Ek gelir':['prim','ikramiye','tahsilat'],'Diğer':['diğer']}};
 var TAM={'su':1,'çay':1,'kira':1};
-function sayiMi(w){return w in SAYI||w==='yüz'||w==='bin'||w==='milyon'||w==='buçuk'||(/^\d[\d.,]*$/.test(w)&&!isNaN(parseAmt(w)))}
+function sayiMi(w){return w in SAYI||w===W.h||w===W.k||w===W.m||w===W.b||(/^\d[\d.,]*$/.test(w)&&!isNaN(parseAmt(w)))}
 function sayiOku(tk,i){
   var tot=0,c=0;
   for(;i<tk.length&&sayiMi(tk[i]);i++){var w=tk[i];
     if(w in SAYI) c+=SAYI[w];
-    else if(w==='yüz') c=(c||1)*100;
-    else if(w==='bin'){tot+=(c||1)*1000;c=0}
-    else if(w==='milyon'){tot+=(c||1)*1e6;c=0}
-    else if(w==='buçuk') c+=.5;
+    else if(w===W.h) c=(c||1)*100;
+    else if(w===W.k){tot+=(c||1)*1000;c=0}
+    else if(w===W.m){tot+=(c||1)*1e6;c=0}
+    else if(w===W.b) c+=.5;
     else c+=parseAmt(w)/100;
   }
   return {v:tot+c,e:i};
 }
 function sesCoz(txt){
-  var s=String(txt).toLocaleLowerCase('tr').replace(/₺/g,' tl ').replace(/\$/g,' dolar ').replace(/₱/g,' pezo ').replace(/(\d)(tl|lira|dolar|pezo|peso|bin)/g,'$1 $2');
+  var s=String(txt).toLocaleLowerCase(lang==='en'?'en':'tr').replace(/₺/g,' tl ').replace(/\$/g,' dolar ').replace(/₱/g,' pezo ').replace(/(\d)(tl|lira|dolar|dollars?|pezo|pesos?|bin|thousand)/g,'$1 $2').replace(/(hundred|thousand) and /g,'$1 ');
+  if(lang==='en') s=s.replace(/\d[\d,]*(\.\d+)?/g,function(m){return m.replace(/,/g,'').replace('.',',')});
+  s=s.replace(/ and a half/g,' half');
   var tk=s.split(/\s+/).map(function(w){return w.replace(/^[^0-9a-zçğıöşü]+|[^0-9a-zçğıöşü]+$/g,'')}).filter(Boolean);
   var r={t:'out',p:cur,a:0,c:'Diğer',n:'',d:null}, used={}, runs=[], i, best=null, tSet=false;
   for(i=0;i<tk.length;i++) if(sayiMi(tk[i])){
     var q=sayiOku(tk,i), run={s:i,e:q.e,v:q.v,cur:false};
-    if(/^(tl|lira|liralık|dolar|dolarlık|usd|pezo|peso|pezoluk|php)$/.test(tk[run.e]||'')){
+    if(/^(tl|liras?|liralık|dolar|dolarlık|dollars?|bucks|usd|pezo|pesos?|pezoluk|php)$/.test(tk[run.e]||'')){
       run.cur=true;run.e++;
-      if(sayiMi(tk[run.e]||'')){var k2=sayiOku(tk,run.e);if(/^(kuruş|sent)$/.test(tk[k2.e]||'')){run.v+=k2.v/100;run.e=k2.e+1}}
+      if(sayiMi(tk[run.e]||'')){var k2=sayiOku(tk,run.e);if(/^(kuruş|sent|cents?|centavos?)$/.test(tk[k2.e]||'')){run.v+=k2.v/100;run.e=k2.e+1}}
     }
     runs.push(run);i=run.e-1;
   }
   runs.forEach(function(x){if(!best||(x.cur&&!best.cur)||(x.cur===best.cur&&x.v>best.v))best=x});
   if(best&&best.v>0){r.a=Math.round(best.v*100);for(i=best.s;i<best.e;i++)used[i]=1}
   tk.forEach(function(w,j){
-    if(/^(dolar|dolarlık|usd)$/.test(w)){r.p='USD';used[j]=1}
-    else if(/^(pezo|peso|pezoluk|php)$/.test(w)){r.p='PHP';used[j]=1}
-    else if(/^(tl|lira|liralık)$/.test(w)){r.p='TRY';used[j]=1}
-    else if(w==='dün'){var d=new Date();d.setDate(d.getDate()-1);r.d=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());used[j]=1}
-    else if(w==='bugün'){r.d=today();used[j]=1}
-    else if(/^(gelir|geliri|geldi|yattı)$/.test(w)){r.t='in';tSet=true;used[j]=1}
-    else if(/^(gider|gideri|harcama|harcadım|ödedim)$/.test(w)){r.t='out';tSet=true;used[j]=1}
+    if(/^(dolar|dolarlık|dollars?|bucks|usd)$/.test(w)){r.p='USD';used[j]=1}
+    else if(/^(pezo|pesos?|pezoluk|php)$/.test(w)){r.p='PHP';used[j]=1}
+    else if(/^(tl|liras?|liralık)$/.test(w)){r.p='TRY';used[j]=1}
+    else if(w==='dün'||w==='yesterday'){var d=new Date();d.setDate(d.getDate()-1);r.d=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());used[j]=1}
+    else if(w==='bugün'||w==='today'){r.d=today();used[j]=1}
+    else if(/^(gelir|geliri|geldi|yattı|income|received)$/.test(w)){r.t='in';tSet=true;used[j]=1}
+    else if(/^(gider|gideri|harcama|harcadım|ödedim|expense|spent|paid)$/.test(w)){r.t='out';tSet=true;used[j]=1}
   });
   function bul(t){
     for(var j=0;j<tk.length;j++){ if(used[j]) continue;
       for(var c in KEL[t]) for(var k=0;k<KEL[t][c].length;k++){var st=KEL[t][c][k];
-        if(TAM[st]?tk[j]===st:tk[j].indexOf(st)===0){ if(tk[j]===c.toLocaleLowerCase('tr')) used[j]=1; return c }
+        if(TAM[st]?tk[j]===st:tk[j].indexOf(st)===0){ if(tk[j]===c.toLocaleLowerCase('tr')||tk[j]===cn(c).toLowerCase()) used[j]=1; return c }
       }
     }
     return null;
@@ -759,12 +779,12 @@ function sesCoz(txt){
   if(!c) c=bul(r.t);
   if(c) r.c=c;
   var note=tk.filter(function(w,j){return !used[j]}).join(' ');
-  r.n=note?(note.charAt(0).toLocaleUpperCase('tr')+note.slice(1)).slice(0,80):'';
+  r.n=note?(note.charAt(0).toLocaleUpperCase(lang==='en'?'en':'tr')+note.slice(1)).slice(0,80):'';
   return r;
 }
 function sesDurum(m,on){$('sesDurum').textContent=m;$('sesIko').classList.toggle('off',!on)}
 function sesKlavye(m){
-  sesDurum(m||'Alttaki kutuya dokunun, klavyedeki mikrofon tuşuna basıp söyleyin.',false);
+  sesDurum(m||T('Alttaki kutuya dokunun, klavyedeki mikrofon tuşuna basıp söyleyin.'),false);
   $('sesMic').classList.toggle('hide',!SR);
 }
 function sesDur(){if(dinle){var d=dinle;dinle=null;try{d.abort()}catch(e){}}}
@@ -774,26 +794,26 @@ function sesBasla(){
   sesDur();
   try{
     var d=new SR(), got='';
-    d.lang='tr-TR';d.interimResults=true;d.continuous=false;
+    d.lang=lang==='en'?'en-US':'tr-TR';d.interimResults=true;d.continuous=false;
     d.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;got=s;$('sesTxt').value=s};
     d.onerror=function(e){if(dinle!==d)return;dinle=null;
-      sesKlavye(e.error==='no-speech'?'Ses duyulmadı. Tekrar dinle\'ye basın ya da kutuya yazın.':'Bu cihazda doğrudan dinleme açılamadı. Kutuya dokunup klavyedeki mikrofon tuşuyla söyleyebilirsiniz.')};
-    d.onend=function(){if(dinle!==d)return;dinle=null;if(got.trim())sesUygula();else sesKlavye('Ses duyulmadı. Tekrar dinle\'ye basın ya da kutuya yazın.')};
+      sesKlavye(e.error==='no-speech'?T('Ses duyulmadı. Tekrar dinle\'ye basın ya da kutuya yazın.'):T('Bu cihazda doğrudan dinleme açılamadı. Kutuya dokunup klavyedeki mikrofon tuşuyla söyleyebilirsiniz.'))};
+    d.onend=function(){if(dinle!==d)return;dinle=null;if(got.trim())sesUygula();else sesKlavye(T('Ses duyulmadı. Tekrar dinle\'ye basın ya da kutuya yazın.'))};
     dinle=d;d.start();
-    sesDurum('Dinliyorum… Örn. “market iki yüz elli lira”',true);
+    sesDurum(T('Dinliyorum… Örn. “market iki yüz elli lira”'),true);
   }catch(e){dinle=null;sesKlavye()}
 }
 function sesAc(){$('sesTxt').value='';$('sesVeil').classList.add('open');sesBasla()}
 function sesKapat(){sesDur();$('sesVeil').classList.remove('open');document.activeElement&&document.activeElement.blur()}
 function sesUygula(){
   var txt=$('sesTxt').value.trim();
-  if(!txt){$('sesErr').textContent='Önce kaydı söyleyin ya da yazın.';return}
+  if(!txt){$('sesErr').textContent=T('Önce kaydı söyleyin ya da yazın.');return}
   var r=sesCoz(txt);
   sesKapat();openForm(null);
   form.p=r.p;setCur($('fCur'),form.p);form.c=r.c;setType(r.t);
   expr=r.a>0?plain(r.a).replace(/,00$/,''):'';showAmt();
   $('fNote').value=r.n;if(r.d)$('fDate').value=r.d;
-  $('fErr').textContent=r.a>0?'Kontrol edip Kaydet\'e basın.':'Tutarı anlayamadım, elle yazın.';
+  $('fErr').textContent=r.a>0?T('Kontrol edip Kaydet\'e basın.'):T('Tutarı anlayamadım, elle yazın.');
 }
 
 /* ---------- Takvim ---------- */
@@ -801,7 +821,7 @@ function renderCal(){
   $('calTitle').textContent=monthLabel(calM);
   var y=+calM.slice(0,4), m=+calM.slice(5)-1, first=(new Date(y,m,1).getDay()+6)%7, n=new Date(y,m+1,0).getDate(), has={}, i;
   mine().forEach(function(x){if(x.d.slice(0,7)===calM)(has[x.d]=has[x.d]||{})[x.t]=1});
-  var h=['Pt','Sa','Ça','Pe','Cu','Ct','Pz'].map(function(d){return '<span>'+d+'</span>'}).join('');
+  var h=[T('Pt'),T('Sa'),T('Ça'),T('Pe'),T('Cu'),T('Ct'),T('Pz')].map(function(d){return '<span>'+d+'</span>'}).join('');
   for(i=0;i<first;i++) h+='<em></em>';
   for(i=1;i<=n;i++){
     var ds=calM+'-'+pad(i), k=has[ds]||{};
@@ -815,7 +835,7 @@ function stepDay(n){var d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);day
 
 /* ---------- Genel ---------- */
 function render(){
-  $('monthName').textContent=inDay()?(+day.slice(8))+' '+monthLabel(ym):(tab==='rapor'&&rapP==='yil'?ym.slice(0,4)+' yılı':monthLabel(ym));
+  $('monthName').textContent=inDay()?(+day.slice(8))+' '+monthLabel(ym):(tab==='rapor'&&rapP==='yil'?_(ym.slice(0,4)+' yılı',ym.slice(0,4)):monthLabel(ym));
   setCur($('cur'),cur);
   $('defs').innerHTML=defBtns(kd(),true);$('defs').classList.toggle('hide',tab==='ayar');
   renderKur();
@@ -844,7 +864,7 @@ $('sesTxt').onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();sesDur(
 $('defs').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.kd==='+'){addDef();return}defs.on=b.dataset.kd;saveDefs();render()};
 $('fDef').onclick=function(e){var b=e.target.closest('button');if(b){form.k=b.dataset.kd;this.innerHTML=defBtns(form.k,false)}};
 $('gear').onclick=function(){go(tab==='ayar'?'defter':'ayar')};
-$('rate').onclick=function(){toast('Kur yenileniyor…');fetchKur(true)};
+$('rate').onclick=function(){toast(T('Kur yenileniyor…'));fetchKur(true)};
 $('cur').onclick=function(e){var b=e.target.closest('button');if(b){cur=b.dataset.p;render()}};
 $('fCur').onclick=function(e){var b=e.target.closest('button');if(b){form.p=b.dataset.p;setCur(this,form.p);showAmt()}};
 $('fCancel').onclick=closeForm;
@@ -862,8 +882,8 @@ $('veil').onclick=function(e){if(e.target===this)closeForm()};
 $('seg').onclick=function(e){var b=e.target.closest('button');if(b)setType(b.dataset.t)};
 $('tiles').onclick=function(e){var b=e.target.closest('button');if(b){form.c=b.dataset.c;setType(form.t)}};
 $('fDel').onclick=function(){
-  if(!confirm('Bu kayıt silinsin mi?')) return;
-  items=items.filter(function(x){return x.id!==form.id});save();closeForm();render();toast('Kayıt silindi');
+  if(!confirm(T('Bu kayıt silinsin mi?'))) return;
+  items=items.filter(function(x){return x.id!==form.id});save();closeForm();render();toast(T('Kayıt silindi'));
 };
 document.querySelector('nav').onclick=function(e){var b=e.target.closest('button');if(b)go(b.dataset.tab)};
 $('v-defter').onclick=function(e){
@@ -881,19 +901,21 @@ $('v-rapor').onclick=function(e){
   var r=e.target.closest('tr.tap');if(r){ym=r.dataset.m;rapP='ay';render();window.scrollTo(0,0)}
 };
 $('v-ayar').onclick=function(e){
-  if(e.target.id==='bKur'){toast('Kur yenileniyor…');fetchKur(true)}
+  if(e.target.id==='bKur'){toast(T('Kur yenileniyor…'));fetchKur(true)}
+  var lg=e.target.dataset.lg;
+  if(lg&&lg!==lang){try{localStorage.setItem(LKEY,lg)}catch(x){}location.reload();return}
   if(e.target.id==='bPin') togglePin();
   if(e.target.id==='bDef') addDef();
   var dr=e.target.dataset.dr, dx=e.target.dataset.dx;
   if(dr){
-    var ad=prompt('Defterin yeni adı:',kAd(dr));
+    var ad=prompt(T('Defterin yeni adı:'),kAd(dr));
     if(ad!==null&&ad.trim()){defs.list.forEach(function(x){if(x.id===dr)x.ad=ad.trim().slice(0,20)});saveDefs();render()}
   }
   if(dx&&defs.list.length>1){
     var n=items.filter(function(i){return kOf(i)===dx}).length;
-    if(confirm(kAd(dx)+' defteri'+(n?' ve içindeki '+n+' kayıt':'')+' silinsin mi? Bu geri alınamaz.')){
+    if(confirm(_(kAd(dx)+T(' defteri')+(n?' ve içindeki '+n+T(' kayıt'):'')+' silinsin mi? Bu geri alınamaz.','Delete the '+dn(kAd(dx))+' ledger'+(n?' and its '+n+' entries':'')+'? This cannot be undone.'))){
       items=items.filter(function(i){return kOf(i)!==dx});
-      defs.list=defs.list.filter(function(x){return x.id!==dx});kd();save();saveDefs();render();toast('Defter silindi');
+      defs.list=defs.list.filter(function(x){return x.id!==dx});kd();save();saveDefs();render();toast(T('Defter silindi'));
     }
   }
   if(e.target.id==='bBackup') giveFile('ece-cari-yedek-'+today()+'.json',JSON.stringify({uygulama:'ECE CARİ',tarih:today(),defterler:defs,kayitlar:items}),'application/json');
@@ -909,7 +931,7 @@ if(localStorage.getItem(PINKEY)){
   var lp=$('lockPin');setTimeout(function(){lp.focus()},100);
   lp.oninput=function(){
     if(simpleHash(lp.value)===localStorage.getItem(PINKEY)){$('lock').classList.remove('open');lp.value='';lp.blur()}
-    else $('lockErr').textContent=lp.value.length>=8?'Şifre yanlış.':'';
+    else $('lockErr').textContent=lp.value.length>=8?_('Şifre yanlış.','Wrong passcode.'):'';
   };
 }
 if(navigator.storage&&navigator.storage.persist) navigator.storage.persist().catch(function(){});
