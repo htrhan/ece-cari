@@ -1,5 +1,5 @@
 // ECE CARİ: internet yokken de açılsın diye dosyaları telefonda saklar.
-var CACHE = 'ece-cari-1';
+var CACHE = 'ece-cari-3';
 var FILES = ['./', 'index.html', 'manifest.json', 'icon-180.png', 'icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -18,7 +18,7 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(function (r) {
+    fetch(e.request.url, { cache: 'no-store' }).then(function (r) {
       var copy = r.clone();
       caches.open(CACHE).then(function (c) { c.put(e.request, copy); });
       return r;
